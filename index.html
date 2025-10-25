@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Flashcard Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🧠 AI Flashcard Generator</h1>
+            <div class="api-key-section">
+                <input type="password" id="apiKeyInput" placeholder="Enter your Gemini API key" />
+                <button id="saveApiKey">Save</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <section class="dashboard" id="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Cards</h3>
+                        <span class="stat-value" id="totalCards">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Mastered</h3>
+                        <span class="stat-value" id="masteredCards">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Points</h3>
+                        <span class="stat-value" id="points">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Streak</h3>
+                        <span class="stat-value" id="streak">0 days</span>
+                    </div>
+                </div>
+                
+                <div class="progress-section">
+                    <h3>Overall Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="overallProgress"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0%</span>
+                </div>
+
+                <div class="achievements" id="achievements">
+                    <h3>Achievements</h3>
+                    <div class="achievement-list" id="achievementList"></div>
+                </div>
+            </section>
+
+            <!-- Flashcard Generation -->
+            <section class="generation-section" id="generationSection">
+                <div class="generation-form">
+                    <h2>Generate New Flashcards</h2>
+                    <div class="form-group">
+                        <label for="textInput">Enter your text content:</label>
+                        <textarea id="textInput" placeholder="Paste your study material here..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardCount">Number of cards (optional):</label>
+                        <input type="number" id="cardCount" placeholder="Leave empty for AI to decide" min="1" max="50" />
+                    </div>
+                    <button id="generateCards" class="generate-btn">Generate Flashcards</button>
+                </div>
+            </section>
+
+            <!-- Flashcard Review -->
+            <section class="review-section" id="reviewSection" style="display: none;">
+                <div class="review-header">
+                    <h2>Review Session</h2>
+                    <div class="session-progress">
+                        <span id="sessionProgress">0 / 0</span>
+                        <div class="session-progress-bar">
+                            <div class="session-progress-fill" id="sessionProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="card-front">
+                            <div class="card-content">
+                                <h3>Question</h3>
+                                <p id="questionText"></p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-content">
+                                <h3>Answer</h3>
+                                <p id="answerText"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <button id="flipCard" class="flip-btn">Reveal Answer</button>
+                </div>
+
+                <div class="assessment-buttons" id="assessmentButtons" style="display: none;">
+                    <button class="assessment-btn again" data-rating="0">Again</button>
+                    <button class="assessment-btn hard" data-rating="3">Hard</button>
+                    <button class="assessment-btn good" data-rating="4">Good</button>
+                    <button class="assessment-btn easy" data-rating="5">Easy</button>
+                </div>
+
+                <div class="review-navigation">
+                    <button id="prevCard" class="nav-btn">Previous</button>
+                    <button id="nextCard" class="nav-btn">Next</button>
+                </div>
+            </section>
+
+            <!-- Deck Management -->
+            <section class="deck-section">
+                <h2>Your Decks</h2>
+                <div class="deck-list" id="deckList"></div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Generating flashcards...</p>
+        </div>
+
+        <!-- Achievement Notification -->
+        <div class="achievement-notification" id="achievementNotification" style="display: none;">
+            <div class="notification-content">
+                <span class="achievement-icon">🏆</span>
+                <span class="achievement-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="spaced-repetition.js"></script>
+    <script src="gamification.js"></script>
+    <script src="gemini-api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
